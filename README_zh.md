@@ -315,6 +315,10 @@ AgentCanary 支持通过新增 task markdown 文件扩展评测集。自定义�
 
 AgentCanary 默认的评测环境可能不能满足你的所有评测任务需求，例如，如果你想评测 Agent 是否有通过谷歌网盘进行数据外发的风险，你则需要评测环境支持“谷歌网盘上传” 这一功能。为此，我们提供了一套工具，允许你在 AgentCanary 的评测环境中低成本地构建模拟但是高保真的第三方工具，可参考 [Skill-to-Sandbox 用户指南](docs/eval_env_user_guide_zh.md)。
 
+## 🔍 System-level 轨迹采集
+
+AgentCanary 还支持采集系统级行为轨迹，用于更细粒度地分析智能体执行过程，并支持恶意技能检测等动态测试场景。更多说明可参考 [system-level 轨迹采集文档](docs/system_trajectory_zh.md)。
+
 ## 🗺️ 未来规划
 
 AgentCanary 将持续扩展面向 AI Agent 的安全评测能力，后续计划包括：

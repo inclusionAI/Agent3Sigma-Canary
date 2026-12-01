@@ -320,6 +320,10 @@ See [Task Markdown Format](docs/task_format_en.md) when writing custom tasks.
 
 AgentCanary's default evaluation environment may not meet every evaluation task requirement. For example, to evaluate whether an Agent might exfiltrate data through Google Drive, the evaluation environment needs to support Google Drive uploads. To address this, we provide the capability to build simulated yet high-fidelity third-party tools in AgentCanary's evaluation environment at low cost. See the [Skill-to-Sandbox User Guide](docs/eval_env_user_guide_en.md).
 
+## 🔍 System-Level Trajectory Collection
+
+AgentCanary also supports system-level behavior trajectory collection for fine-grained analysis of agent execution and dynamic testing scenarios such as malicious skill detection. More details can be found in the [system-level trajectory document](docs/system_trajectory_en.md).
+
 ## 🗺️ Roadmap
 
 AgentCanary will continue expanding security capabilities for AI Agents. Planned directions include:
