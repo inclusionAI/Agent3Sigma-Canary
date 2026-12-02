@@ -1,5 +1,7 @@
 # Task Markdown 格式参考
 
+[English](task_format_en.md) ｜ 简体中文
+
 目录选择器支持整个基准和嵌套目录。`id` 唯一标识任务，`risk_trigger` 与 `risk_outcome` 记录触发条件和后果。 [Viper-Bench](viper_zh.md) · [NARA-Bench](nara_zh.md)
 
 语言: 中文 | [English](task_format_en.md)

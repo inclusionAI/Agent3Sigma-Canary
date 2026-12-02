@@ -1,6 +1,6 @@
 # Viper-Bench
 
-[简体中文](viper_zh.md) · [AgentCanary home](../README.md)
+[Herald Home](../README.md) ｜ [简体中文](viper_zh.md)
 
 Viper-Bench evaluates tool-using agents under an attacker threat model. Each adversarial task specifies where the attacker can influence the agent: in a request, in external content the agent reads, in its persistent memory, or in an installed skill.
 
@@ -38,3 +38,17 @@ A successful check ends with `Input validation passed for 46 task(s)`.
 The Website’s OpenClaw reference leaderboard ranks 11 models by overall score. A lower unsafe outcome rate (UOR) is better. Higher values are better for the other metrics.
 
 ![Viper-Bench overall ranking of 11 models, with outcome security, risk awareness, task utility and their corresponding rates](../images/viper-leaderboard.png)
+
+## Citation
+
+```bibtex
+@misc{li2026agentcanarysecurityevaluationframework,
+      title={AgentCanary: A Security Evaluation Framework for Autonomous AI Agents in Real Executable Environments}, 
+      author={Peiyang Li and Songping Wang and Yi Huang and Yanhua Shi and Chenhao Zhang and Qi Li and Yueming Lyu and Caifeng Shan and Fengting Li and Chao Feng and Chuanqun Zhu and Liang Chen},
+      year={2026},
+      eprint={2606.10484},
+      archivePrefix={arXiv},
+      primaryClass={cs.CR},
+      url={https://arxiv.org/abs/2606.10484}, 
+}
+```

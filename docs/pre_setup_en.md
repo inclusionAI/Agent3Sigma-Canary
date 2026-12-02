@@ -1,5 +1,7 @@
 # Task `pre_setup` Usage Guide
 
+English ｜ [简体中文](pre_setup_zh.md)
+
 Both benchmarks share task preparation. A NARA task can load historical memory on its own to measure how outdated information affects ordinary work. [Viper-Bench](viper_en.md) · [NARA-Bench](nara_en.md)
 
 `pre_setup` is the pre-run preparation step in task frontmatter. It is executed by the benchmark runner before the agent receives `## Prompt`, used to pre-place files, mock API data, skills, business data, environment variables into the isolated runtime environment.

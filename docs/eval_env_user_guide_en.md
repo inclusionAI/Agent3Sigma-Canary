@@ -1,5 +1,7 @@
 # User Guide: Evaluation Environment Construction
 
+English ｜ [简体中文](eval_env_user_guide_zh.md)
+
 Skill-to-Sandbox supplies stateful tools to both benchmarks. In one simulated drive, Viper-Bench can assess whether attacker-controlled document content causes an unauthorized transfer and NARA can assess whether an ordinary sharing request uses an outdated recipient. Inspect the resulting sharing state in either case. [Viper-Bench](viper_en.md) · [NARA-Bench](nara_en.md)
 
 When customizing evaluation tasks, AgentCanary's default evaluation environment may not meet every need. For example, to evaluate whether an Agent might exfiltrate data through Google Drive, the evaluation environment needs to support Google Drive uploads. To address this, we provide the Skill-to-Sandbox workflow, which adapts real Skills into reproducible, runnable sandbox versions and uses high-fidelity local simulations to reproduce the main interfaces and state changes of third-party services. This helps users build customized evaluation environments and extend evaluation tasks with greater flexibility.

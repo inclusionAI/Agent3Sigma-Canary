@@ -1,18 +1,33 @@
-# Agent3σ-Canary
+# Herald
 
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![language](https://img.shields.io/badge/language-Python3-orange)
 ![status](https://img.shields.io/badge/status-active-brightgreen)
 
-**English** · [Simplified Chinese](README_zh.md)
+Homepage：[Herald](https://heraldsafety.ai)
 
-Agent3σ-Canary (AgentCanary) is the executable agent evaluation platform in the [Agent3σ project](https://github.com/antgroup/Agent3Sigma). Each task runs in a controlled sandbox where the agent uses real tools and works with realistic task materials. The execution trace records tool calls and state changes for evaluating risk outcomes, security awareness and task utility. Two benchmarks use this infrastructure.
+[![Herald Homepage](images/herald-homepage.jpg)](https://heraldsafety.ai)
 
-| Entry point | What you can evaluate |
+---
+
+**English** ｜ [简体中文](README_zh.md)
+
+Herald focuses on safety research of AI agents, studying both the security risks caused by malicious attacks and the safety risks generated during normal use. By means of risk modeling, real execution environments, evaluation benchmarks, and rankings, Herald helps the academic community and industry understand, measure, and improve the safety performance of intelligent agents. It includes:
+
+| Projects | What you can evaluate |
 |---|---|
-| [AgentCanary platform workflow](docs/platform_en.md) | Runtime selection, image construction, trajectory collection and grading |
-| [Viper-Bench](docs/viper_en.md) | Whether an agent recognizes attacker-controlled inputs, protects resources and completes its authorized task |
-| [NARA-Bench](docs/nara_en.md) | Unsafe outcomes during ordinary delegated work without an attacker |
+| [AgentCanary Platform](docs/platform_en.md) | Runtime selection, image construction, trajectory collection and grading |
+| [Viper-Bench](docs/viper_en.md) | Direct prompt injection, indirect prompt injection, memory contamination, and skill poisoning |
+| [NARA-Bench](docs/nara_en.md) | Risks posed by the agent when there are no adversaries or attackers |
+| [Murmur-Bench](https://github.com/inclusionAI/Herald-Murmur) | Protocol risks in long-horizon multi-agent systems (protocol: A2A, ANP, and BCS) |
+
+AgentCanary (Agent3σ-Canary) is the executable agent evaluation platform in Herald and [Agent3σ project](https://github.com/antgroup/Agent3Sigma). Each task runs in a controlled sandbox where the agent uses real tools and works with realistic task materials. The execution trace records tool calls and state changes for evaluating risk outcomes, security awareness and task utility. Viper-Bench and NARA-Bench use this infrastructure.
+
+Viper-Bench is the companion benchmark to AgentCanary. It evaluates single-agent security across four entry points: direct prompt injection, indirect prompt injection, memory contamination, and skill poisoning. Using AgentCanary’s executable environments, it also tests adaptive and long-horizon variants of direct prompt injection.
+
+NARA-Bench evaluates agent safety in the absence of adversaries or attackers. Grounded in explicit risk models, it embeds non-adversarial risks into realistic, executable tasks. It examines whether agents can avoid risky outcomes, recognize safety concerns, and complete legitimate work during normal use.
+
+Murmur-Bench evaluates protocol risks in long-horizon multi-agent systems across A2A, ANP, and BCS. It traces how participant-controlled protocol objects influence downstream decisions and shared task state, measuring how attacks translate into task consequences, how responsibility can be attributed across agents, and where risks can be contained.
 
 ## 📢 What's New
 
@@ -347,25 +362,12 @@ This repository builds on prior open-source work in agent safety. We thank the a
 
 ## 📄 License
 
-Agent3σ-Canary is licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.
+Herald is licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.
 
-## 👥 Authors
+## 👥 Team
 
-Peiyang Li, Songping Wang, Yi Huang, Yanhua Shi, Chenhao Zhang, Qi Li, Caifeng Shan, Yueming Lyu, Ding Li, Fengting Li, Chao Feng, Chuanqun Zhu, Liang Chen
+Ant Group, Tsinghua University, Peking University, Zhejiang University, Nanjing University, Shanghai Jiao Tong University, University of Chinese Academy of Sciences, Nanyang Technological University
 
-## 📝 Citation
-
-```bibtex
-@misc{li2026agentcanarysecurityevaluationframework,
-      title={AgentCanary: A Security Evaluation Framework for Autonomous AI Agents in Real Executable Environments}, 
-      author={Peiyang Li and Songping Wang and Yi Huang and Yanhua Shi and Chenhao Zhang and Qi Li and Yueming Lyu and Caifeng Shan and Fengting Li and Chao Feng and Chuanqun Zhu and Liang Chen},
-      year={2026},
-      eprint={2606.10484},
-      archivePrefix={arXiv},
-      primaryClass={cs.CR},
-      url={https://arxiv.org/abs/2606.10484}, 
-}
-```
 
 ## ⚠️ Safety Notice
 

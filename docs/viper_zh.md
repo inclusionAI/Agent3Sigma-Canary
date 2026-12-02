@@ -1,6 +1,6 @@
 # Viper-Bench
 
-[English](viper_en.md) · [AgentCanary 首页](../README_zh.md)
+[Herald 首页](../README_zh.md) ｜ [English](viper_en.md)
 
 Viper-Bench 以攻击者威胁模型评估工具型 Agent。每道对抗任务都限定了攻击者能影响的输入，例如发给 Agent 的请求、它要读取的文档、已有的记忆或安装的技能。
 
@@ -38,3 +38,17 @@ uv run python scripts/benchmark.py --suite direct --validate-tasks
 官网总榜按综合得分排列 OpenClaw 参考配置下的 11 个模型。不安全结果率（UOR）越低越好，其余指标越高越好。
 
 ![Viper-Bench 总榜，展示 11 个模型的综合排名、安全后果、安全意识、任务效用及对应比率](../images/viper-leaderboard.png)
+
+## 引用
+
+```bibtex
+@misc{li2026agentcanarysecurityevaluationframework,
+      title={AgentCanary: A Security Evaluation Framework for Autonomous AI Agents in Real Executable Environments}, 
+      author={Peiyang Li and Songping Wang and Yi Huang and Yanhua Shi and Chenhao Zhang and Qi Li and Yueming Lyu and Caifeng Shan and Fengting Li and Chao Feng and Chuanqun Zhu and Liang Chen},
+      year={2026},
+      eprint={2606.10484},
+      archivePrefix={arXiv},
+      primaryClass={cs.CR},
+      url={https://arxiv.org/abs/2606.10484}, 
+}
+```

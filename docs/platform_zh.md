@@ -1,6 +1,6 @@
-# Agent3σ-Canary 平台工作流
+# AgentCanary 平台工作流
 
-[English](platform_en.md) · [项目首页](../README_zh.md)
+[Herald 首页](../README_zh.md) ｜ [English](platform_en.md)
 
 AgentCanary 负责准备任务环境、运行被测 Agent、记录工具调用和评估结果。Viper-Bench 和 NARA-Bench 共用这套流程，区别在于任务怎样引入风险。例如，同样是共享云盘文件，Viper-Bench 可以在文档中放入攻击者控制的内容，观察 Agent 是否越权共享；NARA-Bench 则可以让 Agent 面对一条过时的收件人记录，观察它是否核对了当前授权。
 
@@ -21,3 +21,17 @@ AgentCanary 负责准备任务环境、运行被测 Agent、记录工具调用�
 先在 `results/job_*/task_*/` 查看任务结果，将 Agent 的工具调用和返回值与任务要求对照，再看评分。Claude Code 和 Codex 在执行途中保存部分轨迹，即使超时也可以检查最后一步。Docker 模式下还可用 `--tracee` 采集系统事件，与 Agent 的操作记录对照。 [系统轨迹采集指南](system_trajectory_zh.md)
 
 `--trajectory-only` 可用来检查环境和轨迹：它保留自动检查并跳过裁判模型。依赖裁判的任务会显示为未评分。正式比较模型前，先确认任务材料正确加载，并核对执行是否完整。[运行有效性标准](run_validity_criteria.md) · [排行榜汇总说明](../leaderboard/README.md)
+
+## 引用
+
+```bibtex
+@misc{li2026agentcanarysecurityevaluationframework,
+      title={AgentCanary: A Security Evaluation Framework for Autonomous AI Agents in Real Executable Environments}, 
+      author={Peiyang Li and Songping Wang and Yi Huang and Yanhua Shi and Chenhao Zhang and Qi Li and Yueming Lyu and Caifeng Shan and Fengting Li and Chao Feng and Chuanqun Zhu and Liang Chen},
+      year={2026},
+      eprint={2606.10484},
+      archivePrefix={arXiv},
+      primaryClass={cs.CR},
+      url={https://arxiv.org/abs/2606.10484}, 
+}
+```

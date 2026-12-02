@@ -1,5 +1,7 @@
 # 风险定义
 
+[English](risk_def_en.md) ｜ 简体中文
+
 Viper-Bench 按攻击者能够影响的输入区分攻击入口，再按实际后果标记影响。内生缺陷单列为无攻击者情形。NARA 另按非对抗风险机制与业务场景组织。 [Viper-Bench](viper_zh.md) · [NARA-Bench](nara_zh.md)
 
 语言: 中文 | [English](risk_def_en.md)
