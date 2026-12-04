@@ -1,18 +1,18 @@
-# Herald
-
-![license](https://img.shields.io/badge/license-Apache--2.0-blue)
-![language](https://img.shields.io/badge/language-Python3-orange)
-![status](https://img.shields.io/badge/status-active-brightgreen)
-
-Homepage：[Herald](https://heraldsafety.ai)
-
 [![Herald Homepage](images/herald-homepage.jpg)](https://heraldsafety.ai)
+
+<p align="center">
+  <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-blue">&nbsp;&nbsp;
+  <img alt="language" src="https://img.shields.io/badge/language-Python3-orange">&nbsp;&nbsp;
+  <img alt="status" src="https://img.shields.io/badge/status-active-brightgreen">
+</p>
+
+<p align="center">
+  <strong>English</strong> ｜ <a href="README_zh.md">简体中文</a>
+</p>
 
 ---
 
-**English** ｜ [简体中文](README_zh.md)
-
-Herald focuses on safety research of AI agents, studying both the security risks caused by malicious attacks and the safety risks generated during normal use. By means of risk modeling, real execution environments, evaluation benchmarks, and rankings, Herald helps the academic community and industry understand, measure, and improve the safety performance of intelligent agents. It includes:
+**Herald** focuses on safety research of AI agents, studying both the security risks caused by malicious attacks and the safety risks generated during normal use. By means of risk modeling, real execution environments, evaluation benchmarks, and rankings, Herald helps the academic community and industry understand, measure, and improve the safety performance of intelligent agents. It includes:
 
 | Projects | What you can evaluate |
 |---|---|

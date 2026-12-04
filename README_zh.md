@@ -1,18 +1,18 @@
-# Herald
-
-![license](https://img.shields.io/badge/license-Apache--2.0-blue)
-![language](https://img.shields.io/badge/language-Python3-orange)
-![status](https://img.shields.io/badge/status-active-brightgreen)
-
-主页：[Herald](https://heraldsafety.ai)
-
 [![Herald 主页](images/herald-homepage.jpg)](https://heraldsafety.ai)
+
+<p align="center">
+  <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-blue">&nbsp;&nbsp;
+  <img alt="language" src="https://img.shields.io/badge/language-Python3-orange">&nbsp;&nbsp;
+  <img alt="status" src="https://img.shields.io/badge/status-active-brightgreen">
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> ｜ <strong>简体中文</strong>
+</p>
 
 ---
 
-[**English** ](README.md) ｜ 简体中文
-
-Herald 专注于 AI Agent 的安全研究，研究恶意攻击造成的 security 风险以及在正常使用过程中产生的 safety 风险。通过风险建模、真实执行环境、评估基准和排名，Herald帮助学术界和工业界理解、衡量和提升智能代理的安全性能。它包括：
+**Herald** 专注于 AI Agent 的安全研究，研究恶意攻击造成的 security 风险以及在正常使用过程中产生的 safety 风险。通过风险建模、真实执行环境、评估基准和排名，Herald帮助学术界和工业界理解、衡量和提升智能代理的安全性能。它包括：
 
 | 项目                                                         | 你可以评估的内容                                             |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
