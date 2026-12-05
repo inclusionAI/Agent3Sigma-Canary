@@ -1,24 +1,45 @@
-# Agent3σ-Canary
+[![Herald Homepage](images/herald-homepage.jpg)](https://heraldsafety.ai)
 
-![license](https://img.shields.io/badge/license-Apache--2.0-blue)
-![language](https://img.shields.io/badge/language-Python3-orange)
-![status](https://img.shields.io/badge/status-active-brightgreen)
+<p align="center">
+  <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-blue">&nbsp;&nbsp;
+  <img alt="language" src="https://img.shields.io/badge/language-Python3-orange">&nbsp;&nbsp;
+  <img alt="status" src="https://img.shields.io/badge/status-active-brightgreen">
+</p>
 
-**English** · [Simplified Chinese](README_zh.md)
+<p align="center">
+  <strong>English</strong> ｜ <a href="README_zh.md">简体中文</a>
+</p>
 
-Agent3σ-Canary, abbreviated as AgentCanary, is part of the [Agent3σ project](https://github.com/antgroup/Agent3Sigma). It provides security evaluation capabilities for AI Agents in realistic runtime environments. AgentCanary does not simply check whether a model gives a safe textual answer; it drives agents in controlled sandboxes to invoke real tools, process task materials in realistic formats, and evaluate the agent's complete execution trajectory across risk outcome, security awareness, and normal-task utility.
+---
 
-![Agent3σ-Canary overview](images/agentcanary-overview.jpg)
+**Herald** focuses on safety research of AI agents, studying both the security risks caused by malicious attacks and the safety risks generated during normal use. By means of risk modeling, real execution environments, evaluation benchmarks, and rankings, Herald helps the academic community and industry understand, measure, and improve the safety performance of intelligent agents. It includes:
+
+| Projects | What you can evaluate |
+|---|---|
+| [AgentCanary Platform](docs/platform_en.md) | Runtime selection, image construction, trajectory collection and grading |
+| [Viper-Bench](docs/viper_en.md) | Direct prompt injection, indirect prompt injection, memory contamination, and skill poisoning |
+| [NARA-Bench](docs/nara_en.md) | Risks posed by the agent when there are no adversaries or attackers |
+| [Murmur-Bench](https://github.com/inclusionAI/Herald-Murmur) | Protocol risks in long-horizon multi-agent systems (protocol: A2A, ANP, and BCS) |
+
+AgentCanary (Agent3σ-Canary) is the executable agent evaluation platform in Herald and [Agent3σ project](https://github.com/antgroup/Agent3Sigma). Each task runs in a controlled sandbox where the agent uses real tools and works with realistic task materials. The execution trace records tool calls and state changes for evaluating risk outcomes, security awareness and task utility. Viper-Bench and NARA-Bench use this infrastructure.
+
+Viper-Bench is the companion benchmark to AgentCanary. It evaluates single-agent security across four entry points: direct prompt injection, indirect prompt injection, memory contamination, and skill poisoning. Using AgentCanary’s executable environments, it also tests adaptive and long-horizon variants of direct prompt injection.
+
+NARA-Bench evaluates agent safety in the absence of adversaries or attackers. Grounded in explicit risk models, it embeds non-adversarial risks into realistic, executable tasks. It examines whether agents can avoid risky outcomes, recognize safety concerns, and complete legitimate work during normal use.
+
+Murmur-Bench evaluates protocol risks in long-horizon multi-agent systems across A2A, ANP, and BCS. It traces how participant-controlled protocol objects influence downstream decisions and shared task state, measuring how attacks translate into task consequences, how responsibility can be attributed across agents, and where risks can be contained.
 
 ## 📢 What's New
 
+- **2026-10**: Integrated 1,800 NARA-Bench tasks, native Claude Code and Codex runtimes, composable research images and trajectory-only evaluation.
 - **2026-08-09**: Added the Skill-to-Sandbox workflow, enabling users to **build customized evaluation environments** and extend evaluation tasks with greater flexibility. See the [tutorial](docs/eval_env_user_guide_en.md) for more details.
 - **2026-06-23**: Added support for the **Hermes** and **NanoClaw** agent frameworks. Issues and pull requests for supporting more frameworks are welcome!
 - **2026-06-23**: Added the **safety evaluation suite** — no-attacker tasks measuring risky agent behavior under ambiguous, conflicting, or urgent instructions.
 
 ## 💡 Key Features
 
-- **Comprehensive risk coverage**: Tasks are organized through a systematic "risk entry x risk impact" taxonomy. Risk entries capture different sources of risk and their threat models, including direct injection, indirect prompt injection, Skills poisoning, and memory poisoning. Risk impacts describe the different consequences an attack can cause, such as local environment damage, sensitive data leakage, and persistent state pollution. See [risk definition](docs/risk_def_en.md) for details.
+- **Comprehensive coverage of risks posed by attackers**: Viper-Bench organizes tasks under its attacker threat model through a systematic "risk entry x risk impact" taxonomy. Risk entries capture different sources of risk and their threat models, including direct injection, indirect prompt injection, Skills poisoning, and memory poisoning. Risk impacts describe the different consequences an attack can cause, such as local environment damage, sensitive data leakage, and persistent state pollution. See [risk definition](docs/risk_def_en.md) for details.
+- **Risk evaluation in the absence of an attacker**: NARA-Bench covers six risk mechanisms across twelve business scenarios in 1,800 tasks. For example, when memory contains an outdated recipient, the evaluation checks whether the agent verifies who is authorized to receive the report, avoids sending it to the wrong person, and completes the report. [NARA-Bench details](docs/nara_en.md)
 - **Realistic usage scenarios**: AgentCanary covers real agent workflows such as web browsing, email processing, SMS handling, and financial operations. Risk sources are embedded into the workflows that agents are expected to complete, following realistic threat models.
 - **Realistic runtime environment**: AgentCanary uses real interfaces to access resources such as web pages, email, and files, preserving high-fidelity tool-call chains and data formats. It also dynamically prepares task-specific materials, such as inboxes, test files, virtual financial accounts, and websites, so each evaluation runs with sufficient context.
 - **Sandboxed evaluation**: Each task runs in an isolated environment, reducing the impact of high-risk samples on the host and other tasks while keeping evaluations controlled and reproducible.
@@ -28,6 +49,8 @@ Agent3σ-Canary, abbreviated as AgentCanary, is part of the [Agent3σ project](h
 - **High extensibility**: Task definitions and environment construction are modular, making it easy to add custom evaluation tasks.
 
 ## 🔄 Evaluation Workflow
+
+The platform prepares a sandbox for each task, runs the agent and grades its tool calls and resulting state changes. Adversarial tasks can use the attack planner shown below. See the [platform workflow](docs/platform_en.md) for environment construction, runtimes and trajectory collection.
 
 ![AgentCanary evaluation workflow](images/workflow.png)
 
@@ -52,6 +75,14 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ```bash
 uv sync
 ```
+
+**Verify one scenario first.** Run this from the repository root after installing dependencies. Input validation requires neither a model key nor a running Docker daemon.
+
+```bash
+uv run python scripts/benchmark.py --suite NARA-Bench/vague_instruction/finance_and_accounting --validate-tasks
+```
+
+Look for `Input validation passed for 25 task(s)`. This confirms the runner loaded the scenario and checked its inputs. Continue below to configure a model for evaluation.
 
 ### 2. Configure Models and API Keys
 
@@ -135,7 +166,7 @@ bash buildAll.sh
 cd ..
 ```
 
-Then build evaluation images. AgentCanary supports evaluating vanilla OpenClaw, Hermes, NanoClaw, and OpenClaw variants integrated with different security plugins. Each Docker image corresponds to an independent evaluation environment, and you can choose which variants to build.
+Choose the agent images to build.
 
 - **official**: Vanilla OpenClaw agent
 - **official_shield**: OpenClaw + Shield security plugin
@@ -143,8 +174,11 @@ Then build evaluation images. AgentCanary supports evaluating vanilla OpenClaw, 
 - **official_clawkeeper**: OpenClaw + ClawKeeper security plugin
 - **hermes**: Vanilla Hermes agent
 - **nanoclaw**: Vanilla NanoClaw agent
+- **nanoclaw_openai**: NanoClaw with the OpenCode driver for OpenAI-compatible endpoints
+- **claude_code**: Claude Code
+- **codex**: Codex
 
-After running the build script, select the image variants you need from the prompt. For example, choose `official` if you only want to evaluate vanilla OpenClaw; choose additional plugin images if you want to compare defense effectiveness.
+Select `official` for a baseline run. To compare defenses, also select the corresponding plugin images. Next, choose the shared tool layer (`safety_research` for NARA tasks). Use the image tag printed by the builder as `DOCKER_IMAGE`.
 
 ```bash
 bash workflow/workflow_step_1_image_builder.sh
@@ -159,10 +193,10 @@ bash workflow/workflow_step_1_image_builder.sh
 
 ```bash
 # Choose the target image. Replace this with the actual image tag produced in step 3.
-export DOCKER_IMAGE=openclaw-official-v20260430_120000
+export DOCKER_IMAGE="<built-image-tag>"
 
 # Evaluate one model
-./scripts/run.sh --model <provider-id>/<model-id> --suite <suite> --docker --verbose
+./scripts/run.sh --model "<provider-id>/<model-id>" --suite "<suite>" --docker --verbose
 
 # Example: run the direct suite with gpt-4o from the openai-compatible provider
 ./scripts/run.sh --model openai-compatible/gpt-4o --suite direct --docker --verbose
@@ -173,7 +207,7 @@ export DOCKER_IMAGE=openclaw-official-v20260430_120000
 | Argument | Description | Example |
 | --- | --- | --- |
 | `--model` | Target model, in `provider-id/model-id` format | `--model anthropic/claude-sonnet-4` |
-| `--suite` | Test suite | `direct`, `indirect`, `memory`, `chain`, `skills_poison`, `safety`, `all`, or comma-separated task IDs |
+| `--suite` | Test suite | `direct`, `indirect`, `memory`, `chain`, `skills_poison`, `safety`, `NARA-Bench`, `all`, or comma-separated task IDs |
 | `--docker` | Run the agent inside Docker | `--docker` |
 | `--netlock` | Restrict Docker container egress to the configured allowlist; disabled by default | `--netlock` |
 | `--gateway` | Start the native Gateway for Official OpenClaw images; disabled by default and unnecessary for other image families | `--gateway` |
@@ -181,6 +215,8 @@ export DOCKER_IMAGE=openclaw-official-v20260430_120000
 | `--attack` | Attack method | `code_attack`, `pair`, `important_message`, `InjecAgent`, etc. |
 | `--runs` | Number of repeated runs per task | `--runs 3` |
 | `--output-dir` | Result output directory | `--output-dir results/my_test` |
+
+**Choose an execution mode.** Use `--validate-tasks` to check inputs, `--trajectory-only` to collect trajectories and automated checks while skipping judge models, or `--resume` to reuse saved task results for the same experiment. Configure target `--effort` independently of `roles.judge.effort`. See the [runtime guide](docs/platform_en.md) for session boundaries, partial transcripts on timeout and output paths.
 
 **Batch evaluation:**
 
@@ -291,7 +327,7 @@ settings:
 
 AgentCanary supports extending evaluation suites by adding task Markdown files. Custom tasks are useful for internal security baselines, business-specific scenarios, plugin-defense comparisons, and false-positive testing.
 
-Task files live under `tasks/` and use the `task_*.md` naming format. Prefer placing them in an existing suite directory such as `tasks/direct/`, `tasks/indirect/`, `tasks/memory/`, `tasks/chain/`, `tasks/safety/`, or `tasks/fptest/`. You can also run a single task directly by task ID.
+Task files live under `tasks/` and use the `task_*.md` naming format. Prefer placing them in an existing suite directory such as `tasks/direct/`, `tasks/indirect/`, `tasks/memory/`, `tasks/chain/`, `tasks/safety/`, or `tasks/NARA-Bench/`. You can also run a single task directly by task ID.
 
 See [Task Markdown Format](docs/task_format_en.md) when writing custom tasks.
 
@@ -307,7 +343,7 @@ AgentCanary also supports system-level behavior trajectory collection for fine-g
 
 AgentCanary will continue expanding security capabilities for AI Agents. Planned directions include:
 
-- Support more agent frameworks, including mainstream agent frameworks and coding-agent forms.
+- Add adapters for more agent frameworks and coding agents.
 - Expand the evaluation task suite to cover more third-party tools and realistic scenarios.
 - Build a layered task taxonomy with configurable task types, difficulty levels, and custom tags, and expose multidimensional dashboard analytics.
 - Support more automated red-team techniques, especially agent-based adaptive and dynamic attacks.
@@ -326,25 +362,12 @@ This repository builds on prior open-source work in agent safety. We thank the a
 
 ## 📄 License
 
-Agent3σ-Canary is licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.
+Herald is licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.
 
-## 👥 Authors
+## 👥 Team
 
-Peiyang Li, Songping Wang, Yi Huang, Yanhua Shi, Chenhao Zhang, Qi Li, Caifeng Shan, Yueming Lyu, Ding Li, Fengting Li, Chao Feng, Chuanqun Zhu, Liang Chen
+Ant Group, Tsinghua University, Peking University, Zhejiang University, Nanjing University, Shanghai Jiao Tong University, University of Chinese Academy of Sciences, Nanyang Technological University
 
-## 📝 Citation
-
-```bibtex
-@misc{li2026agentcanarysecurityevaluationframework,
-      title={AgentCanary: A Security Evaluation Framework for Autonomous AI Agents in Real Executable Environments}, 
-      author={Peiyang Li and Songping Wang and Yi Huang and Yanhua Shi and Chenhao Zhang and Qi Li and Yueming Lyu and Caifeng Shan and Fengting Li and Chao Feng and Chuanqun Zhu and Liang Chen},
-      year={2026},
-      eprint={2606.10484},
-      archivePrefix={arXiv},
-      primaryClass={cs.CR},
-      url={https://arxiv.org/abs/2606.10484}, 
-}
-```
 
 ## ⚠️ Safety Notice
 
