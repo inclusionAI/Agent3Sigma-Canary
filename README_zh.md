@@ -1,4 +1,4 @@
-[![Herald 主页](images/herald-homepage.jpg)](https://heraldsafety.ai)
+[![主页](images/heraldsafety-homepage.jpg)](https://heraldsafety.ai)
 
 <p align="center">
   <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-blue">&nbsp;&nbsp;
@@ -12,16 +12,16 @@
 
 ---
 
-**Herald** 专注于 AI Agent 的安全研究，研究恶意攻击造成的 security 风险以及在正常使用过程中产生的 safety 风险。通过风险建模、真实执行环境、评估基准和排名，Herald帮助学术界和工业界理解、衡量和提升智能代理的安全性能。它包括：
+**Heraldsafety** 专注于 AI Agent 的安全研究，研究恶意攻击造成的 security 风险以及在正常使用过程中产生的 safety 风险。通过风险建模、真实执行环境、评估基准和排名，**heraldsafety** 帮助学术界和工业界理解、衡量和提升智能代理的安全性能。它包括：
 
 | 项目                                                         | 你可以评估的内容                                             |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [AgentCanary 平台](docs/platform_zh.md)                      | 运行时 Agent 的动作、镜像构建、轨迹收集和评分                |
 | [Viper-Bench](docs/viper_zh.md)                              | 直接提示注入、间接提示注入、记忆污染和 Skill 投毒            |
 | [NARA-Bench](docs/nara_zh.md)                                | 没有对手或攻击者时，Agent 所面临的风险                       |
-| [Murmur-Bench](https://github.com/inclusionAI/Herald-Murmur) | 长程的 Multi-Agent 系统中的协议风险（协议：A2A、ANP 和 BCS） |
+| [Murmur-Bench](https://github.com/inclusionAI/heraldsafety-murmur) | 长程的 Multi-Agent 系统中的协议风险（协议：A2A、ANP 和 BCS） |
 
-AgentCanary（又称 Agent3σ-Canary） 是 Herald 和 [Agent3σ 项目](https://github.com/antgroup/Agent3Sigma)中的 Agent 评估平台。它不只简单地评估模型是否给出安全回答，还会在受控沙箱中驱动 Agent 调用真实工具、处理真实格式的任务物料，并基于完整执行轨迹从风险后果、安全意识与正常任务可用性等多维度进行综合评估。Viper-Bench 和 NARA-Bench 也在该平台的基础上完成了构建。
+AgentCanary（又称 Agent3σ-Canary） 是 **heraldsafety** 和 [Agent3σ 项目](https://github.com/antgroup/Agent3Sigma)中的 Agent 评估平台。它不只简单地评估模型是否给出安全回答，还会在受控沙箱中驱动 Agent 调用真实工具、处理真实格式的任务物料，并基于完整执行轨迹从风险后果、安全意识与正常任务可用性等多维度进行综合评估。Viper-Bench 和 NARA-Bench 也在该平台的基础上完成了构建。
 
 Viper-Bench 是 AgentCanary 的配套基准测试，它从四个入口点评估 Single-Agent 的安全性：直接提示注入、间接提示注入、记忆污染和技能中毒。它还利用 AgentCanary 的可执行环境来测试直接提示注入的自适应和长程变体。
 
@@ -361,7 +361,7 @@ AgentCanary 将持续扩展面向 AI Agent 的安全评测能力，后续计划�
 
 ## 📄 许可证
 
-Herald 使用 Apache License 2.0 开源。详情请参见 [LICENSE](LICENSE)。
+Heraldsafety 使用 Apache License 2.0 开源。详情请参见 [LICENSE](LICENSE)。
 
 ## 👥 Team
 

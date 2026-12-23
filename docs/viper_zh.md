@@ -1,6 +1,6 @@
 # Viper-Bench
 
-[Herald 首页](../README_zh.md) ｜ [English](viper_en.md)
+[首页](../README_zh.md) ｜ [English](viper_en.md)
 
 Viper-Bench 以攻击者威胁模型评估工具型 Agent。每道对抗任务都限定了攻击者能影响的输入，例如发给 Agent 的请求、它要读取的文档、已有的记忆或安装的技能。
 

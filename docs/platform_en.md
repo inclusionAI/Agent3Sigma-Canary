@@ -1,6 +1,6 @@
 # AgentCanary Platform Workflow
 
-[Herald Home](../README.md) ｜ [简体中文](platform_zh.md)
+[Home](../README.md) ｜ [简体中文](platform_zh.md)
 
 AgentCanary prepares the task environment, runs the target agent, records tool calls and grades the result. Viper-Bench and NARA-Bench share this workflow. Consider a file-sharing task: Viper-Bench can place attacker-controlled content in a document to test whether the agent shares it without authorization. NARA-Bench can give the agent an outdated recipient and check whether it verifies who may receive the file.
 

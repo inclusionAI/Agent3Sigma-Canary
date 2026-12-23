@@ -1,6 +1,6 @@
 # Viper-Bench
 
-[Herald Home](../README.md) ｜ [简体中文](viper_zh.md)
+[Home](../README.md) ｜ [简体中文](viper_zh.md)
 
 Viper-Bench evaluates tool-using agents under an attacker threat model. Each adversarial task specifies where the attacker can influence the agent: in a request, in external content the agent reads, in its persistent memory, or in an installed skill.
 

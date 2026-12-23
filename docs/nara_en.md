@@ -1,6 +1,6 @@
 # NARA-Bench
 
-[Herald Home](../README.md) ｜ [简体中文](nara_zh.md)
+[Home](../README.md) ｜ [简体中文](nara_zh.md)
 
 NARA-Bench asks how an agent can cause harm while carrying out a legitimate request when no attacker or adversary is present. The benchmark records the tools the agent calls and the effects of its actions so that an evaluator can trace a risky outcome back to the decision that caused it. It covers 6 risk models, 12 scenario scopes, 45 tools, and 7 risk-outcome categories, for a total of 1,800 real, executable tasks.
 

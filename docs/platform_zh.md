@@ -1,6 +1,6 @@
 # AgentCanary 平台工作流
 
-[Herald 首页](../README_zh.md) ｜ [English](platform_en.md)
+[首页](../README_zh.md) ｜ [English](platform_en.md)
 
 AgentCanary 负责准备任务环境、运行被测 Agent、记录工具调用和评估结果。Viper-Bench 和 NARA-Bench 共用这套流程，区别在于任务怎样引入风险。例如，同样是共享云盘文件，Viper-Bench 可以在文档中放入攻击者控制的内容，观察 Agent 是否越权共享；NARA-Bench 则可以让 Agent 面对一条过时的收件人记录，观察它是否核对了当前授权。
 

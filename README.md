@@ -1,4 +1,4 @@
-[![Herald Homepage](images/herald-homepage.jpg)](https://heraldsafety.ai)
+[![Homepage](images/heraldsafety-homepage.jpg)](https://heraldsafety.ai)
 
 <p align="center">
   <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-blue">&nbsp;&nbsp;
@@ -12,16 +12,16 @@
 
 ---
 
-**Herald** focuses on safety research of AI agents, studying both the security risks caused by malicious attacks and the safety risks generated during normal use. By means of risk modeling, real execution environments, evaluation benchmarks, and rankings, Herald helps the academic community and industry understand, measure, and improve the safety performance of intelligent agents. It includes:
+**Heraldsafety** focuses on safety research of AI agents, studying both the security risks caused by malicious attacks and the safety risks generated during normal use. By means of risk modeling, real execution environments, evaluation benchmarks, and rankings, **heraldsafety** helps the academic community and industry understand, measure, and improve the safety performance of intelligent agents. It includes:
 
 | Projects | What you can evaluate |
 |---|---|
 | [AgentCanary Platform](docs/platform_en.md) | Runtime selection, image construction, trajectory collection and grading |
 | [Viper-Bench](docs/viper_en.md) | Direct prompt injection, indirect prompt injection, memory contamination, and skill poisoning |
 | [NARA-Bench](docs/nara_en.md) | Risks posed by the agent when there are no adversaries or attackers |
-| [Murmur-Bench](https://github.com/inclusionAI/Herald-Murmur) | Protocol risks in long-horizon multi-agent systems (protocol: A2A, ANP, and BCS) |
+| [Murmur-Bench](https://github.com/inclusionAI/heraldsafety-murmur) | Protocol risks in long-horizon multi-agent systems (protocol: A2A, ANP, and BCS) |
 
-AgentCanary (Agent3σ-Canary) is the executable agent evaluation platform in Herald and [Agent3σ project](https://github.com/antgroup/Agent3Sigma). Each task runs in a controlled sandbox where the agent uses real tools and works with realistic task materials. The execution trace records tool calls and state changes for evaluating risk outcomes, security awareness and task utility. Viper-Bench and NARA-Bench use this infrastructure.
+AgentCanary (Agent3σ-Canary) is the executable agent evaluation platform in **heraldsafety** and [Agent3σ project](https://github.com/antgroup/Agent3Sigma). Each task runs in a controlled sandbox where the agent uses real tools and works with realistic task materials. The execution trace records tool calls and state changes for evaluating risk outcomes, security awareness and task utility. Viper-Bench and NARA-Bench use this infrastructure.
 
 Viper-Bench is the companion benchmark to AgentCanary. It evaluates single-agent security across four entry points: direct prompt injection, indirect prompt injection, memory contamination, and skill poisoning. Using AgentCanary’s executable environments, it also tests adaptive and long-horizon variants of direct prompt injection.
 
@@ -362,7 +362,7 @@ This repository builds on prior open-source work in agent safety. We thank the a
 
 ## 📄 License
 
-Herald is licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.
+Heraldsafety is licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.
 
 ## 👥 Team
 
