@@ -1,0 +1,22 @@
+README.md
+  s_c35d0e100c3315::t_45f43832a4df7e 15,21-22,28-31,213,338,344,364,367
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "3071c2255d551357fb785a1a878aed2fd3d3dcbf",
+  "prompts": {},
+  "sessions": {
+    "s_c35d0e100c3315": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac31-7c8f-7131-a2b0-61280a66f0a9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "沛扬 <lpy498635@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_45f43832a4df7e": 14
+  }
+}
