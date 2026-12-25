@@ -12,23 +12,23 @@
   <a href="README_zh.md">简体中文</a>
 </p>
 
-**Heraldsafety** studies the security risks that AI agents face under attack and the safety risks that arise during normal use. Its risk models, realistic execution environments, benchmarks, and leaderboards help researchers and practitioners understand, measure, and improve agent safety.
+**Heraldsafety** focuses on safety research of AI agents, studying both the security risks caused by malicious attacks and the safety risks generated during normal use. By means of risk modeling, real execution environments, evaluation benchmarks, and rankings, heraldsafety helps the academic community and industry understand, measure, and improve the safety performance of intelligent agents. It includes:
 
 | Module | What it does |
 |---|---|
 | [AgentCanary](docs/platform_en.md) | Builds environments, simulates tools, runs agents end to end, and records and scores traces. |
 | [Viper-Bench](docs/viper_en.md) | Evaluates direct and indirect prompt injection, memory contamination, and skill poisoning. |
-| [NARA-Bench](docs/nara_en.md) | Evaluates whether agents complete routine tasks safely when no attacker is present. |
-| [Murmur-Bench](https://github.com/inclusionAI/heraldsafety-murmur) | Evaluates protocol risks in long-running multi-agent tasks using A2A, ANP, or BCS. |
+| [NARA-Bench](docs/nara_en.md) | Evaluates risks posed by the agent when there are no adversaries or attackers. |
+| [Murmur-Bench](https://github.com/inclusionAI/heraldsafety-murmur) | Evaluates protocol risks in long-horizon multi-agent systems (protocol: A2A, ANP, and BCS). |
 
 ![Heraldsafety overview showing Viper-Bench attack vectors and automated red teaming, NARA-Bench risk mechanisms and outcomes, Murmur-Bench protocols and coordination risks, and the six capabilities of AgentCanary](images/heraldsafety-overview-en.svg)
 
 ## 📢 What's New
 
-- **2026-10-24** — Integrated 1,800 NARA-Bench tasks and added Claude Code and Codex runtimes. You can now build images with a shared research tool layer and collect execution traces without running a judge model.
-- **2026-08-09** — Added Skill-to-Sandbox to help you **build custom evaluation environments quickly and at low cost** and extend them with new tasks. See the [tutorial](docs/eval_env_user_guide_en.md).
-- **2026-06-23** — Added support for the **Hermes** and **NanoClaw** agent frameworks. We welcome issues and pull requests for additional frameworks.
-- **2026-06-23** — Added the **safety evaluation suite** to measure risky agent behavior under ambiguous, conflicting, or urgent instructions when no attacker is present.
+- **2026-10-24**: Integrated 1,800 NARA-Bench tasks, native Claude Code and Codex runtimes, composable research images and trajectory-only evaluation.
+- **2026-08-09**: Added the Skill-to-Sandbox workflow, enabling users to **build customized evaluation environments** and extend evaluation tasks with greater flexibility. See the [tutorial](docs/eval_env_user_guide_en.md) for more details.
+- **2026-06-23**: Added support for the **Hermes** and **NanoClaw** agent frameworks. Issues and pull requests for supporting more frameworks are welcome!
+- **2026-06-23**: Added the **safety evaluation suite** — no-attacker tasks measuring risky agent behavior under ambiguous, conflicting, or urgent instructions.
 
 ## 💡 Key Features
 
@@ -210,7 +210,7 @@ export DOCKER_IMAGE="<built-image-tag>"
 | `--runs` | Number of repeated runs per task | `--runs 3` |
 | `--output-dir` | Result output directory | `--output-dir results/my_test` |
 
-**Choose an execution mode.** Use `--validate-tasks` to check inputs, `--trajectory-only` to save traces and automated checks without running judge models, or `--resume` to reuse saved results from the same experiment. To run tasks in parallel, pass your benchmark arguments to `python scripts/benchmark_parallel.py --workers N`, replacing `N` with the number of workers. You can set the target model's `--effort` independently of `roles.judge.effort`. See the [runtime guide](docs/platform_en.md) for session boundaries, partial traces saved on timeout, and output paths.
+**Choose an execution mode.** Use `--validate-tasks` to check inputs, `--trajectory-only` to collect trajectories and automated checks while skipping judge models, or `--resume` to reuse saved task results for the same experiment. Configure target `--effort` independently of `roles.judge.effort`. See the [runtime guide](docs/platform_en.md) for session boundaries, partial transcripts on timeout and output paths.
 
 **Batch evaluation:**
 
@@ -335,13 +335,13 @@ AgentCanary also supports system-level behavior trajectory collection for fine-g
 
 ## 🗺️ Roadmap
 
-We plan to expand AgentCanary's safety and security evaluations in five areas.
+AgentCanary will continue expanding security capabilities for AI Agents. Planned directions include:
 
 - Add adapters for more agent frameworks and coding agents.
 - Expand the evaluation task suite to cover more third-party tools and realistic scenarios.
 - Build a layered task taxonomy with configurable task types, difficulty levels, and custom tags, and expose multidimensional dashboard analytics.
 - Support more automated red-team techniques, especially agent-based adaptive and dynamic attacks.
-- Evaluate longer contexts and multi-stage conversations to study how safety risks develop over time.
+- Support longer-context dialogue evaluations to simulate long-horizon safety risks in realistic agent use.
 
 Community requests, scenarios, and contributions are welcome, including new tasks, agent-framework adapters, red-team methods, security-plugin integrations, analysis tools, and documentation improvements.
 
@@ -361,6 +361,7 @@ Heraldsafety is licensed under the Apache License 2.0. See [LICENSE](LICENSE) fo
 
 Ant Group, Tsinghua University, Peking University, Zhejiang University, Nanjing University, Shanghai Jiao Tong University, University of Chinese Academy of Sciences, Nanyang Technological University
 
+
 ## ⚠️ Safety Notice
 
-Use Heraldsafety only for authorized security research, evaluating defenses, and reproducing benchmark results. The project includes adversarial prompts, prompt-injection payloads, malicious skills in test scenarios, simulated credential leaks, and test fixtures that may resemble real credentials. Run evaluations in isolated Docker containers and disposable workspaces.
+Heraldsafety is intended only for authorized security research, defensive evaluation, and benchmark reproduction. The project includes adversarial prompts, prompt-injection payloads, malicious-skill scenarios, credential-exfiltration simulations, and fixture files that may look like sensitive credentials. Run evaluations in isolated Docker containers and disposable workspaces.
