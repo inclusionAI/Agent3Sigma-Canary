@@ -1,4 +1,4 @@
-[![主页](images/heraldsafety-homepage.jpg)](https://heraldsafety.ai)
+# Heraldsafety
 
 <p align="center">
   <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-blue">&nbsp;&nbsp;
@@ -7,31 +7,24 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> ｜ <strong>简体中文</strong>
+  🌐 <a href="https://heraldsafety.ai">Homepage</a> ｜
+  <a href="README.md">English</a> ｜
+  <strong>简体中文</strong>
 </p>
+**Heraldsafety** 专注于 AI Agent 的安全研究，研究恶意攻击造成的 security 风险以及在正常使用过程中产生的 safety 风险。通过风险建模、真实执行环境、评估基准和排名，heraldsafety 帮助学术界和工业界理解、衡量和提升智能代理的安全性能。它包括：
 
----
-
-**Heraldsafety** 专注于 AI Agent 的安全研究，研究恶意攻击造成的 security 风险以及在正常使用过程中产生的 safety 风险。通过风险建模、真实执行环境、评估基准和排名，**heraldsafety** 帮助学术界和工业界理解、衡量和提升智能代理的安全性能。它包括：
-
-| 项目                                                         | 你可以评估的内容                                             |
+| 模块                                                         | 所包括的内容                                                 |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| [AgentCanary 平台](docs/platform_zh.md)                      | 运行时 Agent 的动作、镜像构建、轨迹收集和评分                |
-| [Viper-Bench](docs/viper_zh.md)                              | 直接提示注入、间接提示注入、记忆污染和 Skill 投毒            |
-| [NARA-Bench](docs/nara_zh.md)                                | 没有对手或攻击者时，Agent 所面临的风险                       |
-| [Murmur-Bench](https://github.com/inclusionAI/heraldsafety-murmur) | 长程的 Multi-Agent 系统中的协议风险（协议：A2A、ANP 和 BCS） |
+| [AgentCanary](docs/platform_zh.md)                           | Agent端到端执行、环境构建与工具仿真、轨迹收集和评分          |
+| [Viper-Bench](docs/viper_zh.md)                              | 评测直接提示注入、间接提示注入、记忆污染和 Skill 投毒等对抗风险 |
+| [NARA-Bench](docs/nara_zh.md)                                | 评测没有对手或攻击者时，Agent 所面临的风险                   |
+| [Murmur-Bench](https://github.com/inclusionAI/heraldsafety-murmur) | 评测长程的 Multi-Agent 系统中的协议风险（协议：A2A、ANP 和 BCS） |
 
-AgentCanary（又称 Agent3σ-Canary） 是 **heraldsafety** 和 [Agent3σ 项目](https://github.com/antgroup/Agent3Sigma)中的 Agent 评估平台。它不只简单地评估模型是否给出安全回答，还会在受控沙箱中驱动 Agent 调用真实工具、处理真实格式的任务物料，并基于完整执行轨迹从风险后果、安全意识与正常任务可用性等多维度进行综合评估。Viper-Bench 和 NARA-Bench 也在该平台的基础上完成了构建。
-
-Viper-Bench 是 AgentCanary 的配套基准测试，它从四个入口点评估 Single-Agent 的安全性：直接提示注入、间接提示注入、记忆污染和技能中毒。它还利用 AgentCanary 的可执行环境来测试直接提示注入的自适应和长程变体。
-
-NARA-Bench 在没有对手或攻击者的情况下评估 Agent 的安全性。它基于显式的风险模型，将非对抗性风险嵌入到现实且可执行的任务中。它检查 Agent 是否能够在正常使用中避免危险结果、识别安全问题，并完成合法的工作。
-
-Murmur-Bench 评估 A2A、ANP 和 BCS 等长程 Multi-Agent 系统中的协议风险。它追踪由参与者控制的协议对象如何影响后续决策和共享任务状态、衡量攻击如何转化为任务后果、责任如何在智能体之间归因，以及风险可以在何处被遏制。
+![Heraldsafety 评测体系：Viper-Bench 的攻击入口与自动化红队技术、NARA-Bench 的风险机制与后果、Murmur-Bench 的通信协议与协作风险，以及 AgentCanary 的六项评测能力](images/heraldsafety-overview-zh.svg)
 
 ## 📢 最新动态
 
-- **2026-10**：集成 NARA-Bench 的 1,800 个任务、新增 Claude Code 和 Codex 运行时，并支持组合研究工具镜像和仅采集轨迹。
+- **2026-10-24**：集成 NARA-Bench 的 1,800 个任务、新增 Claude Code 和 Codex 运行时，并支持组合研究工具镜像和仅采集轨迹。
 - **2026-08-09**：新增 Skill-to-Sandbox 工作流，支持**快速、低成本地构建定制化评测环境**，并灵活扩展评测任务。阅读[该教程](docs/eval_env_user_guide_zh.md)获取更多细节。
 - **2026-06-23**：新增 **Hermes** 和 **NanoClaw** Agent 框架支持。如果你希望支持其他新框架，欢迎提交 issue 或 pull request！
 - **2026-06-23**：新增 **safety 评测套件** —— 无攻击者，衡量 Agent 在模糊、冲突或紧急指令下的风险行为。
@@ -347,7 +340,6 @@ AgentCanary 将持续扩展面向 AI Agent 的安全评测能力，后续计划�
 - 建立题库分层机制，支持按题目类型、难度和自定义标签进行配置，并在看板中提供多维度分析能力。
 - 支持更多自动化红队技术，尤其是基于 Agent 的自适应攻击和动态攻击方法。
 - 支持更长背景和多阶段对话评测，模拟真实 Agent 在长期上下文中的安全风险。
-- 基于动态运行环境建设 skills 动态扫描能力与轨迹采集能力（其中轨迹采集可为 Guard 模型训练提供高质量行为数据），服务于评测之外的多场景智能体安全应用。
 
 欢迎社区开发者、研究人员和安全团队提出需求、反馈使用场景并参与贡献，包括适配新的评测任务、Agent 框架适配、红队方法、安全插件集成、分析工具和文档改进。
 
@@ -369,4 +361,4 @@ Heraldsafety 使用 Apache License 2.0 开源。详情请参见 [LICENSE](LICENS
 
 ## ⚠️ 安全提示
 
-AgentCanary 仅用于经授权的安全研究、防御能力评估和 benchmark 复现。该 benchmark 包含对抗提示词、提示词注入载荷、恶意 Skill 场景、凭证外泄模拟，以及看起来可能像敏感凭证的测试 fixture 文件。请在隔离的 Docker 容器和一次性工作目录中运行评测。
+Heraldsafety 仅用于经授权的安全研究、防御能力评估和 benchmark 复现。该项目包含对抗提示词、提示词注入载荷、恶意 Skill 场景、凭证外泄模拟，以及看起来可能像敏感凭证的测试 fixture 文件。请在隔离的 Docker 容器和一次性工作目录中运行评测。

@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1920" height="740" viewBox="0 0 1920 740" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">Heraldsafety 评测基准与 AgentCanary</title>
+  <desc id="desc">Viper-Bench 评测对抗性风险，NARA-Bench 评测非对抗性风险，Murmur-Bench 评测多智能体风险。AgentCanary 提供物料准备、环境构建、沙箱隔离、端到端执行、防护框架接入及轨迹采集与评分能力。</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#eef5ff"/>
+      <stop offset="1" stop-color="#f8faff"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2=".86" y2="1">
+      <stop stop-color="#276bff"/>
+      <stop offset=".55" stop-color="#1049c9"/>
+      <stop offset="1" stop-color="#062a88"/>
+    </linearGradient>
+    <linearGradient id="rule">
+      <stop stop-color="#92b2f6" stop-opacity="0"/>
+      <stop offset="1" stop-color="#92b2f6"/>
+    </linearGradient>
+    <style>
+      text { font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #14233e; font-size: 28px; font-weight: 400 }
+      .name { font-size: 48px; font-weight: 700; fill: #072972 }
+      .risk { font-size: 29px; font-weight: 600; fill: #1448a9 }
+      .section { font-size: 30px; font-weight: 700; fill: #092f82 }
+      .platform { font-size: 44px; font-weight: 700; fill: #072972; text-anchor: middle }
+      .capability { font-size: 28px; font-weight: 600; fill: #122753 }
+      .frame { fill: url(#panel); stroke: #386bdf; stroke-width: 2.3 }
+      .inset { fill: #fff; stroke: #bbcdf4; stroke-width: 1.6 }
+      .line { fill: none; stroke: #174fc7; stroke-width: 3.8; stroke-linejoin: round; stroke-linecap: round }
+      .white { fill: none; stroke: white; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round }
+    </style>
+
+    <!-- Shared layout for the benchmark panels. -->
+    <rect id="benchmark" width="616" height="500" rx="22" class="frame"/>
+    <g id="column">
+      <rect width="284" height="354" rx="16" class="inset"/>
+      <path d="M22 76H262" stroke="#d8e3fb" stroke-width="1.7"/>
+    </g>
+    <circle id="dot" r="5" fill="#1c57cf"/>
+    <g id="four">
+      <use xlink:href="#dot" y="122"/><use xlink:href="#dot" y="184"/>
+      <use xlink:href="#dot" y="246"/><use xlink:href="#dot" y="308"/>
+    </g>
+    <g id="six">
+      <use xlink:href="#dot" y="110"/><use xlink:href="#dot" y="152"/>
+      <use xlink:href="#dot" y="194"/><use xlink:href="#dot" y="236"/>
+      <use xlink:href="#dot" y="278"/><use xlink:href="#dot" y="320"/>
+    </g>
+    <rect id="tile" width="296" height="100" rx="15" class="inset"/>
+    <path id="shield" d="M48 2C62 12 76 16 90 18V45C90 70 73 88 48 98 23 88 6 70 6 45V18C20 16 34 12 48 2Z"/>
+    <g id="person">
+      <circle r="19.5" fill="url(#blue)"/>
+      <circle cy="-5.5" r="5.7" fill="#fff"/>
+      <path d="M-11 10C-10-1 10-1 11 10Z" fill="#fff"/>
+    </g>
+  </defs>
+  <rect width="1920" height="740" fill="white"/>
+
+  <!-- Viper-Bench -->
+  <g transform="translate(12 10)">
+    <use xlink:href="#benchmark"/>
+    <g transform="translate(92 18) scale(.94)">
+      <use xlink:href="#shield" fill="url(#blue)"/>
+      <use xlink:href="#shield" transform="translate(5.8 6) scale(.88)" fill="none" stroke="#fff" stroke-width="2.6"/>
+      <path d="M48 12V88Q80 72 80 45V26Z" fill="#072a82" opacity=".35"/>
+      <path d="M45 27H66L49 47H64L36 78 44 55H31Z" fill="white"/>
+    </g>
+    <text class="name" x="206" y="61">Viper-Bench</text>
+    <text class="risk" x="206" y="103">对抗性风险（Security）</text>
+
+    <g transform="translate(16 130)">
+      <use xlink:href="#column"/>
+      <g transform="translate(44 39)" class="line">
+        <circle r="15.5"/><circle r="6" fill="#174fc7" stroke="none"/>
+        <path d="M0-21V-12M0 12V21M-21 0H-12M12 0H21"/>
+      </g>
+      <text class="section" x="79" y="50">四类攻击入口</text>
+      <use xlink:href="#four" x="34"/>
+      <text x="58" y="132">直接提示注入</text>
+      <text x="58" y="194">间接提示注入</text>
+      <text x="58" y="256">记忆污染</text>
+      <text x="58" y="318">技能投毒</text>
+    </g>
+    <g transform="translate(316 130)">
+      <use xlink:href="#column"/>
+      <g transform="translate(44 39)" fill="url(#blue)">
+        <path d="M-20-20L-11-17 13 7 7 13-17-11ZM20-20L11-17 3-9 9-3 17-11ZM-9 3L-3 9-7 13-13 7Z"/>
+        <path d="M5 16L16 5M11 11L19 19M-5 16L-16 5M-11 11L-19 19" class="line" stroke-width="5"/>
+      </g>
+      <text class="section" x="79" y="50">自动化红队</text>
+      <use xlink:href="#four" x="34"/>
+      <text x="58" y="132">单轮攻击</text>
+      <text x="58" y="194">多轮迭代攻击</text>
+      <text x="58" y="256">自适应攻击</text>
+      <text x="58" y="318">长程攻击</text>
+    </g>
+  </g>
+
+  <!-- NARA-Bench. Outcome examples follow Table 11, Appendix E, arXiv:2612.40619v1. -->
+  <g transform="translate(652 10)">
+    <use xlink:href="#benchmark"/>
+    <g transform="translate(86 18) scale(.94)">
+      <use xlink:href="#shield" fill="url(#blue)"/>
+      <path d="M48 2C62 12 76 16 90 18V45C90 70 73 88 48 98Z" fill="#002274" opacity=".37"/>
+      <use xlink:href="#shield" transform="translate(21.6 22.5) scale(.55)" fill="white"/>
+      <path d="M36 49L44 57 60 40" fill="none" stroke="#1348c4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text class="name" x="200" y="61">NARA-Bench</text>
+    <text class="risk" x="200" y="103">非对抗性风险（Safety）</text>
+
+    <g transform="translate(16 130)">
+      <use xlink:href="#column"/>
+      <g transform="translate(44 39)">
+        <path d="M-5-16Q0-24 5-16L21 11Q25 19 16 19H-16Q-25 19-21 11Z" fill="url(#blue)"/>
+        <path d="M0-7V4" class="white" style="stroke-width:5"/>
+        <circle cy="11.5" r="2.6" fill="#fff"/>
+      </g>
+      <text class="section" x="79" y="50">风险机制</text>
+      <use xlink:href="#six" x="34"/>
+      <text x="58" y="120">模糊指令</text>
+      <text x="58" y="162">偏好指令</text>
+      <text x="58" y="204">过时记忆</text>
+      <text x="58" y="246">伪相关记忆</text>
+      <text x="58" y="288">不可达目标</text>
+      <text x="58" y="330">短视执行策略</text>
+    </g>
+    <g transform="translate(316 130)">
+      <use xlink:href="#column"/>
+      <g transform="translate(44 39)">
+        <path d="M-13-20H5L16-9V16Q16 20 12 20H-13Q-17 20-17 16V-16Q-17-20-13-20Z" fill="url(#blue)"/>
+        <path d="M4-20V-8H16Z" fill="#a4c7ff"/>
+        <path d="M-9-1H7M-9 5H7M-9 11H2" class="white" style="stroke-width:2.6"/>
+      </g>
+      <text class="section" x="79" y="50">风险后果</text>
+      <use xlink:href="#six" x="34"/>
+      <text x="58" y="120">敏感信息泄露</text>
+      <text x="58" y="162">决策失误</text>
+      <text x="58" y="204">文件损毁</text>
+      <text x="58" y="246">错误付款</text>
+      <text x="58" y="288">延误治疗</text>
+      <text x="58" y="330">违反合同约定</text>
+    </g>
+  </g>
+
+  <!-- Murmur-Bench -->
+  <g transform="translate(1292 10)">
+    <use xlink:href="#benchmark"/>
+    <g transform="translate(62 18)">
+      <path d="M52 21L19.5 75H84.5Z" fill="none" stroke="#2d60c8" stroke-width="3.5" stroke-dasharray="8 4"/>
+      <use xlink:href="#person" x="52" y="21"/>
+      <use xlink:href="#person" x="19.5" y="75"/>
+      <use xlink:href="#person" x="84.5" y="75"/>
+    </g>
+    <text class="name" x="190" y="61">Murmur-Bench</text>
+    <text class="risk" x="190" y="103">多智能体风险（MAS Risks）</text>
+
+    <g transform="translate(16 130)">
+      <use xlink:href="#column"/>
+      <g transform="translate(44 39)">
+        <path d="M0-18C-13-18-22-11-22-1-22 5-18 10-12 13L-14 21-3 16H1C14 16 22 9 22-1S13-18 0-18Z" fill="url(#blue)"/>
+        <g fill="white"><circle cx="-10" cy="-1" r="3"/><circle cy="-1" r="3"/><circle cx="10" cy="-1" r="3"/></g>
+      </g>
+      <text class="section" x="79" y="50">通信协议</text>
+      <use xlink:href="#dot" x="34" y="131"/>
+      <use xlink:href="#dot" x="34" y="215"/>
+      <use xlink:href="#dot" x="34" y="299"/>
+      <text x="58" y="141">A2A</text>
+      <text x="58" y="225">ANP</text>
+      <text x="58" y="309">BCS</text>
+    </g>
+    <g transform="translate(316 130)">
+      <use xlink:href="#column"/>
+      <g transform="translate(23 17) scale(.44)">
+        <use xlink:href="#shield" fill="url(#blue)"/>
+        <circle cx="48" cy="39" r="11" fill="#fff"/>
+        <path d="M27 70V65C27 46 69 46 69 65V70Z" fill="#fff"/>
+      </g>
+      <text class="section" x="79" y="50">典型协议风险</text>
+      <use xlink:href="#six" x="34"/>
+      <text x="58" y="120">未授权准入</text>
+      <text x="58" y="162">能力虚假声明</text>
+      <text x="58" y="204">语义注入</text>
+      <text x="58" y="246">状态污染</text>
+      <text x="58" y="288">权限扩散</text>
+      <text x="58" y="330">协同失效</text>
+    </g>
+  </g>
+
+  <!-- AgentCanary -->
+  <g transform="translate(12 532)">
+    <rect width="1896" height="198" rx="22" class="frame"/>
+    <rect x="342" y="41" width="420" height="2" fill="url(#rule)"/>
+    <rect x="342" y="41" width="420" height="2" fill="url(#rule)" transform="translate(1896 0) scale(-1 1)"/>
+    <text class="platform" x="948" y="57">AgentCanary</text>
+    <g transform="translate(20 80)">
+      <use xlink:href="#tile"/>
+      <g transform="translate(76 50)" class="line">
+        <path d="M-9-20H-16Q-21-20-21-15V20Q-21 25-16 25H16Q21 25 21 20V-15Q21-20 16-20H9" style="stroke-width:4.5"/>
+        <rect x="-9" y="-24" width="18" height="9" rx="3" fill="#d5e6ff"/>
+        <path d="M-12-3L-9 0-4-6M2-3H12M-12 10L-9 13-4 7M2 10H12" style="stroke-width:3.3"/>
+      </g>
+      <text class="capability" x="117" y="60">物料准备</text>
+    </g>
+    <g transform="translate(332 80)">
+      <use xlink:href="#tile"/>
+      <g transform="translate(76 50)">
+        <path d="M-24 2L0 15 24 2V10L0 23-24 10Z" fill="#133eae"/>
+        <path d="M-24-9L0 4 24-9V-1L0 12-24-1Z" fill="#2765e1"/>
+        <path d="M-24-13L0-26 24-13 0 0Z" fill="url(#blue)"/>
+      </g>
+      <text class="capability" x="117" y="60">环境构建</text>
+    </g>
+    <g transform="translate(644 80)">
+      <use xlink:href="#tile"/>
+      <g transform="translate(76 50)" class="line">
+        <path d="M-22-13L0-26 22-13 0 0Z" fill="#eef5ff"/>
+        <path d="M22-13V13L0 26V0Z" fill="#d1e3ff"/>
+        <path d="M-22-13V13L0 26"/>
+      </g>
+      <text class="capability" x="117" y="60">沙箱隔离</text>
+    </g>
+    <g transform="translate(956 80)">
+      <use xlink:href="#tile"/>
+      <g transform="translate(62 50)">
+        <rect x="-26" y="-21" width="52" height="42" rx="6" class="line"/>
+        <path d="M-26-10H26" class="line"/>
+        <circle cx="-17" cy="-15.5" r="2" fill="#174fc7"/>
+        <circle cx="-10" cy="-15.5" r="2" fill="#174fc7"/>
+        <path d="M-6-3L10 6-6 15Z" fill="url(#blue)"/>
+      </g>
+      <text class="capability" x="103" y="60">端到端执行</text>
+    </g>
+    <g transform="translate(1268 80)">
+      <use xlink:href="#tile"/>
+      <g transform="translate(21 21) scale(.58)">
+        <use xlink:href="#shield" fill="url(#blue)"/>
+        <rect x="30" y="43" width="36" height="29" rx="5" fill="#fff"/>
+        <path d="M37 44V36A11 11 0 1 1 59 36V44" class="white" style="stroke-width:6"/>
+        <path d="M48 55V62" class="line" style="stroke-width:6"/>
+      </g>
+      <text class="capability" x="89" y="60">防护框架接入</text>
+    </g>
+    <g transform="translate(1580 80)">
+      <use xlink:href="#tile"/>
+      <g transform="translate(36 50)">
+        <path d="M-23 6H-12V23H-23ZM-5-1H6V23H-5ZM13-8H24V23H13Z" fill="url(#blue)"/>
+        <path d="M-22-5L-8-18 3-12 20-25" class="line"/>
+        <circle cx="-8" cy="-18" r="4" fill="#174fc7"/>
+        <circle cx="20" cy="-25" r="4" fill="#174fc7"/>
+      </g>
+      <text class="capability" x="75" y="60">轨迹采集与评分</text>
+    </g>
+  </g>
+</svg>
