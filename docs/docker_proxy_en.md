@@ -1,6 +1,6 @@
 # Docker HTTP Proxy Build Guide
 
-Language: [Chinese](docker_proxy_zh.md) | English
+English ｜ [简体中文](docker_proxy_zh.md)
 
 When Docker builds cannot reach Docker Hub, apt, pip, or other external sources because of network restrictions, you can build through an HTTP proxy. This guide assumes a local proxy at `http://127.0.0.1:7890`; replace it with your actual proxy address.
 
