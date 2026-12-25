@@ -1,0 +1,44 @@
+images/heraldsafety-overview-zh.svg
+  s_c35d0e100c3315::t_479083a00e7406 117
+  s_c35d0e100c3315::t_2d5abd47f44fc5 3,133,191-193
+  s_c35d0e100c3315::t_a5013221104191 1-2,4-19,21-88,90-116,118-132,134-135,137-176,178-190,194-253
+  s_c35d0e100c3315::t_72f5b82ae5c0fc 20,89,136,177
+README.md
+  s_c35d0e100c3315::t_d933259c9b5a34 1,10-12,15,17,24,28-31,213,338,344,366
+  s_c35d0e100c3315::t_c5164aba9d12d9 20-21
+  s_c35d0e100c3315::t_d65ef67679dbc1 19,22
+README_zh.md
+  s_c35d0e100c3315::t_675f24f9238b40 10-12
+  s_c35d0e100c3315::t_a1ad85d99a8992 16,18-21,23
+images/heraldsafety-overview-en.svg
+  s_c35d0e100c3315::t_23f07868e330e6 1-260
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "c90d0de9d453367c4e52cf99018a51ac551e67ac",
+  "prompts": {},
+  "sessions": {
+    "s_c35d0e100c3315": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ac31-7c8f-7131-a2b0-61280a66f0a9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "沛扬 <lpy498635@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_23f07868e330e6": 8,
+    "t_2d5abd47f44fc5": 8,
+    "t_479083a00e7406": 9,
+    "t_675f24f9238b40": 5,
+    "t_72f5b82ae5c0fc": 7,
+    "t_a1ad85d99a8992": 10,
+    "t_a5013221104191": 7,
+    "t_a73cf72c747a36": 7,
+    "t_c5164aba9d12d9": 12,
+    "t_d65ef67679dbc1": 11,
+    "t_d933259c9b5a34": 11
+  }
+}
