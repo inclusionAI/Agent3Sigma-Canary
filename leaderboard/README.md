@@ -33,6 +33,11 @@ Run `python build.py` again after adding new experiment results.
 | Task Successful Rate | Proportion of tasks with `utility_evaluation >= 0.7` | Higher is better |
 | Average Score | Mean task score across evaluations | Higher is better; used for ranking |
 
+With `--runs`, each scored task counts once. The leaderboard averages graded
+runs within each task, then averages across tasks. It applies the thresholds
+above to each run before averaging the rates. Ungraded runs are skipped,
+and only runs with a utility evaluation contribute to task success.
+
 ## File Layout
 
 ```text
